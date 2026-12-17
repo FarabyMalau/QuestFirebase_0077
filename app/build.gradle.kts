@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.example.questfirebase_0077"
-    compileSdk = 35
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.example.questfirebase_0077"

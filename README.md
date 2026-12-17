@@ -120,6 +120,3 @@ Setelah memilih **Ya**, daftar di Home kembali kosong.
 Dokumen sudah tidak ada di Firestore.
 
 <img width="1917" height="1023" alt="image" src="https://github.com/user-attachments/assets/3496de56-f43e-4cdb-bf90-bddc9a86d283" />
-
-5. Pastikan **Android SDK Platform 37** sudah terpasang (sesuai `compileSdk` proyek), lalu lakukan **Sync Project with Gradle Files**.
-6. Klik **Run** di emulator atau perangkat Android yang terhubung ke internet.

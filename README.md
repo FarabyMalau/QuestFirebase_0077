@@ -1,56 +1,125 @@
-# QuestFirebase_0077 - Aplikasi Data Siswa (Firebase Firestore + Jetpack Compose)
+# QuestFirebase_0077
 
-## Identitas Mahasiswa
-- **Nama:** [Isi Nama Anda]
-- **NIM:** [Isi NIM Anda]
-- **Kelas:** [Isi Kelas Anda]
+Aplikasi Android manajemen data siswa menggunakan **Kotlin**, **Jetpack Compose (Material 3)**, arsitektur **MVVM**, dan **Firebase Cloud Firestore** dengan operasi CRUD lengkap.
 
----
+## Identitas
 
-## Deskripsi Proyek
-Aplikasi Android berbasis **Kotlin Jetpack Compose** yang terintegrasi dengan **Firebase Firestore** untuk mengelola data siswa (CRUD: Create, Read, Update, Delete).
+- **Nama:** Faraby Muzakki Malau
+- **NIM:** 20240140077
+- **Kelas:** B
+- **Repositori:** https://github.com/FarabyMalau/QuestFirebase_0077
 
-### Fitur Utama:
-1. **Halaman Utama (Home):** Menampilkan daftar siswa dari Firebase Firestore dalam bentuk Card.
-2. **Halaman Entry:** Form pendaftaran siswa baru (Nama, Alamat, No Telepon).
-3. **Halaman Detail:** Menampilkan detail siswa pilihan dan opsi hapus data dengan konfirmasi dialog.
-4. **Halaman Edit:** Mengubah data siswa yang sudah tersimpan di Firestore.
+## Fitur
 
----
+- **Create:** Menambahkan data siswa (`nama`, `alamat`, `telpon`) melalui form Entry dengan validasi input wajib diisi.
+- **Read:** Menampilkan daftar seluruh siswa dari koleksi `siswa` di Cloud Firestore beserta halaman Detail Siswa.
+- **Update:** Mengubah data siswa yang sudah ada dan memperbarui dokumen yang sama di Firestore.
+- **Delete:** Menghapus data siswa dengan dialog konfirmasi sebelum data dihapus dari Firestore.
 
-## Dokumentasi Hasil Running (Screenshots)
+## Struktur Proyek
 
-### 1. Halaman Home (Daftar Siswa)
-<!-- Tambahkan screenshot Halaman Home di folder screenshots/ -->
-![Halaman Home](screenshots/home.png)
+```text
+app/src/main/
+├── AndroidManifest.xml
+├── res/
+│   ├── drawable/
+│   │   ├── ic_launcher_background.xml
+│   │   ├── ic_launcher_foreground.xml
+│   │   └── loading_img.xml
+│   └── values/
+│       ├── dimens.xml
+│       └── strings.xml
+└── java/com/example/questfirebase_0077/
+    ├── MainActivity.kt
+    ├── modeldata/
+    │   └── Siswa.kt
+    ├── repositori/
+    │   ├── ContainerApp.kt
+    │   └── RepositorySiswa.kt
+    ├── ui/theme/
+    ├── view/
+    │   ├── controllNavigasi/
+    │   │   └── PetaNavigasi.kt
+    │   ├── route/
+    │   │   ├── DestinasiDetail.kt
+    │   │   ├── DestinasiEdit.kt
+    │   │   ├── DestinasiEntry.kt
+    │   │   ├── DestinasiHome.kt
+    │   │   └── DestinasiNavigasi.kt
+    │   ├── HalamanDetail.kt
+    │   ├── HalamanEdit.kt
+    │   ├── HalamanEntry.kt
+    │   ├── HalamanHome.kt
+    │   └── SiswaTopAppBar.kt
+    └── viewmodel/
+        ├── DetailViewModel.kt
+        ├── EditViewModel.kt
+        ├── EntryViewModel.kt
+        ├── HomeViewModel.kt
+        └── PenyediaViewModel.kt
+```
 
-### 2. Halaman Entry (Tambah Siswa)
-<!-- Tambahkan screenshot Halaman Entry di folder screenshots/ -->
-![Halaman Entry](screenshots/entry.png)
+## Hasil Running dan Operasi
 
-### 3. Halaman Detail Siswa
-<!-- Tambahkan screenshot Halaman Detail di folder screenshots/ -->
-![Halaman Detail](screenshots/detail.png)
+Tangkapan layar di bawah diambil dari perangkat fisik/emulator dan Firebase Console, diurutkan sesuai alur pengujian.
 
-### 4. Halaman Edit Siswa
-<!-- Tambahkan screenshot Halaman Edit di folder screenshots/ -->
-![Halaman Edit](screenshots/edit.png)
+### 1. Kondisi awal (database kosong)
 
-### 5. Dialog Konfirmasi Hapus Data
-<!-- Tambahkan screenshot Dialog Hapus di folder screenshots/ -->
-![Dialog Hapus](screenshots/delete_dialog.png)
+Aplikasi pertama kali dibuka, belum ada data siswa.
 
-### 6. Firebase Firestore Console (Database)
-<!-- Tambahkan screenshot Firestore Console di folder screenshots/ -->
-![Firestore Console](screenshots/firestore_console.png)
+<img width="341" height="750" alt="image" src="https://github.com/user-attachments/assets/3c53ff5f-d137-4128-90b9-1cb32f3e75e3" />
 
----
+Koleksi di Firestore juga masih kosong.
 
-## Catatan Konfigurasi Firebase
-Aplikasi ini membutuhkan file `google-services.json` dari Firebase Console.
-Langkah-langkah penyiapan:
-1. Buat proyek baru di [Firebase Console](https://console.firebase.google.com/).
-2. Daftarkan aplikasi Android dengan Package Name `com.example.questfirebase_0077`.
-3. Unduh file `google-services.json` dan letakkan di folder `app/google-services.json`.
-4. Aktifkan **Cloud Firestore** pada mode *Test Mode* / atur security rules sesuai kebutuhan.
-5. Jalankan aplikasi di Emulator / Device Android.
+<img width="1600" height="858" alt="image" src="https://github.com/user-attachments/assets/bf839794-2aab-4111-a0c6-20c4110932e3" />
+
+### 2. Create: menambah data
+
+Data siswa ditambahkan lewat tombol **+** (halaman Entry Siswa).
+
+<img width="343" height="701" alt="image" src="https://github.com/user-attachments/assets/df05597d-94ef-4d3b-806a-5e8e079a2f70" />
+
+Setelah disimpan, data tampil di halaman Home.
+
+<img width="356" height="773" alt="image" src="https://github.com/user-attachments/assets/08daeaa9-6117-4313-8bf6-b1d8c7d1b22a" />
+
+Dokumen baru muncul di koleksi `siswa` pada Firestore.
+
+<img width="1917" height="977" alt="image" src="https://github.com/user-attachments/assets/6cb5b7b3-9cae-4a79-8037-7e2d41f6ad7c" />
+
+### 3. Read: melihat detail
+
+Klik salah satu item di Home untuk membuka halaman Detail Siswa.
+
+<img width="371" height="787" alt="image" src="https://github.com/user-attachments/assets/d7856ed5-3e75-4a46-aaca-d8c42877fe6e" />
+
+### 4. Update: mengubah data
+
+Tombol edit (ikon pensil) membuka halaman Edit Siswa dengan data yang sudah terisi.
+
+<img width="330" height="696" alt="image" src="https://github.com/user-attachments/assets/fd53af24-d4a0-43c7-9507-b2414f21fc6a" />
+
+Setelah disimpan, Home menampilkan data terbaru.
+
+<img width="335" height="701" alt="image" src="https://github.com/user-attachments/assets/8097d442-178e-45cb-924c-c90400b57b26" />
+
+Field di Firestore ikut berubah pada dokumen yang sama.
+
+<img width="1917" height="1025" alt="image" src="https://github.com/user-attachments/assets/21cde5a9-f785-4152-b698-eac6399b83b9" />
+
+### 5. Delete: menghapus data
+
+Tombol **Hapus** menampilkan dialog konfirmasi.
+
+<img width="332" height="701" alt="image" src="https://github.com/user-attachments/assets/599f9d89-4404-4a60-9ac4-d0924f7750b6" />
+
+Setelah memilih **Ya**, daftar di Home kembali kosong.
+
+<img width="328" height="697" alt="image" src="https://github.com/user-attachments/assets/bc29e60a-8f12-4536-9209-c91107679da0" />
+
+Dokumen sudah tidak ada di Firestore.
+
+<img width="1917" height="1023" alt="image" src="https://github.com/user-attachments/assets/3496de56-f43e-4cdb-bf90-bddc9a86d283" />
+
+5. Pastikan **Android SDK Platform 37** sudah terpasang (sesuai `compileSdk` proyek), lalu lakukan **Sync Project with Gradle Files**.
+6. Klik **Run** di emulator atau perangkat Android yang terhubung ke internet.
